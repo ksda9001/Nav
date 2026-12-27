@@ -1,159 +1,76 @@
-<div align="center">
-
 # 驼铃电商导航
 
-</div>
+**中文** · [English](README.en.md)
 
-<div align="center">
-  <img src="/static/images/TLS-logo.png" alt="驼铃电商导航" width="200" />
-  
-  [![Hugo](https://img.shields.io/badge/Hugo-0.128.0+-blue.svg)](https://gohugo.io/)
-  [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-  [![Deploy](https://img.shields.io/badge/Deploy-Cloudflare%20Pages-orange.svg)](https://pages.cloudflare.com/)
-</div>
+<p align="center"><img src="static/images/TLS-logo.png" alt="驼铃电商导航" width="180" /></p>
 
-## 📖 项目简介
+基于 [Hugo](https://gohugo.io/) 的电商工具静态导航网站，将商家软件、电商辅助、直播辅助等资源按类别整理，减少重复寻找工具的时间。
 
-这是一个基于Hugo框架的电商工具导航网站，集合了各种电商相关的工具、平台和资源链接，方便电商从业者快速访问所需资源。网站名为"驼铃电商导航"，提供了丰富的电商运营工具和资源导航。
+![主界面预览](static/images/tlsnav.png)
 
-## 📸 界面预览
+## 功能
 
-![主界面预览](./static/images/tlsnav.png)
+- 通过 YAML 管理分组和资源链接；
+- 本地搜索及拼音匹配功能（可配置是否启用）；
+- 支持亮色/暗色界面与响应式布局；
+- 静态生成，适合静态站点托管。
 
-## ✨ 项目特点
+## 本地预览
 
-- 🚀 **基于Hugo静态网站生成器** - 快速加载，易于部署
-- 📂 **分类整理的电商工具资源** - 包括商家软件、电商辅助、直播辅助等
-- 🔍 **内置搜索功能** - 支持拼音搜索
-- 🌓 **支持亮色/暗色模式切换** - 提供更好的用户体验
-- 📱 **响应式设计** - 适配各种设备
+项目原文档建议 Hugo 0.128.0+，`package.json` 使用 `hugo-bin ^0.128.0`，并声明 Node.js ≥ 16（仅使用 npm 工具时需要）。安装 Hugo 后：
 
-## 🚀 快速开始
-
-### 本地部署
-
-1. **克隆项目**
-   ```bash
-   git clone https://github.com/your-username/TLS-Nav.git
-   cd TLS-Nav
-   ```
-
-2. **安装Hugo**
-   ```bash
-   # macOS
-   brew install hugo
-   
-   # Windows
-   choco install hugo
-   
-   # Linux
-   sudo apt-get install hugo
-   ```
-
-3. **启动开发服务器**
-   ```bash
-   hugo server -D
-   ```
-
-4. **访问网站**
-   打开浏览器访问 `http://localhost:1313`
-
-### ☁️ Cloudflare Pages部署
-
-#### 前置要求
-
-- 拥有 Cloudflare 账号
-- 已将项目推送到 GitHub 或 GitLab 代码仓库
-
-### 部署步骤
-
-1. 登录 [Cloudflare](https://dash.cloudflare.com/)
-2. 进入 **Pages** 服务
-3. 点击 **"创建项目"**
-4. 选择 **"连接到 Git"** 并授权访问你的代码仓库
-5. 选择本项目的代码仓库
-
-#### 构建设置
-
-在部署设置页面，配置以下内容：
-
-| 配置项 | 值 |
-|--------|-----|
-| **构建命令** | `hugo --gc --minify` |
-| **构建输出目录** | `public` |
-| **环境变量** | `HUGO_VERSION` = `0.128.0` |
-
-## 📝 内容管理
-
-网站的主要内容通过 `data/webstack.yml` 文件进行配置，包含了各种分类的网址导航。
-
-## 📁 项目结构
-
-```
-TLS-Nav/
-├── archetypes/                      # Hugo内容模板目录
-│   └── default.md                   # 默认内容模板
-├── content/                         # 内容目录
-│   ├── about.md                     # "关于"页面内容
-│   ├── sub1.md                      # 辅助内容页1
-│   └── sub2.md                      # 辅助内容页2
-├── data/                            # 数据目录
-│   └── webstack.yml                 # 主页导航网址数据配置
-├── layouts/                         # 布局模板目录
-│   ├── _default/                    # 默认布局模板
-│   │   └── single.html              # 单页布局
-│   ├── nav/                         # 导航相关布局模板
-│   │   └── single.html              # 导航单页布局
-│   ├── index.html                   # 主页布局
-│   ├── search.html                  # 搜索页面布局
-│   └── 404.html                     # 404错误页面
-├── static/                          # 静态资源目录
-│   ├── css/                         # CSS样式文件
-│   │   ├── bootstrap.css            # Bootstrap框架CSS
-│   │   ├── brands.min.css           # 品牌图标CSS
-│   │   ├── font-awesome.min.css     # Font Awesome图标
-│   │   ├── nav.css                  # 导航栏样式
-│   │   ├── social.css               # 社交分享样式
-│   │   └── tabs.css                 # 标签页样式
-│   ├── js/                          # JavaScript文件
-│   │   ├── bootstrap.min.js         # Bootstrap框架JS
-│   │   ├── jquery-1.11.1.min.js     # jQuery库
-│   │   ├── lazyload.min.js          # 图片懒加载脚本
-│   │   ├── local-search.js          # 本地搜索功能
-│   │   ├── nav.js                   # 导航功能脚本
-│   │   ├── pinyin-pro-3.19.0.min.js # 拼音搜索支持
-│   │   ├── social.js                # 社交分享脚本
-│   │   ├── tabs.js                  # 标签页切换脚本
-│   │   └── TweenMax.min.js          # 动画效果库
-│   ├── webfonts/                    # 网页字体
-│   ├── _headers                     # Netlify/Vercel自定义HTTP头
-│   ├── _redirects                   # Netlify/Vercel重定向规则
-│   └── images/                      # 图片资源目录
-├── hugo.toml                        # Hugo配置文件
-├── LICENSE                          # 许可证文件
-└── README.md                        # 项目说明文档
+```bash
+git clone https://github.com/ksda9001/Nav.git
+cd Nav
+hugo server -D
 ```
 
-## ⚙️ 配置选项
+打开 `http://localhost:1313` 预览。Hugo 可通过 macOS Homebrew、Windows Chocolatey 或 Linux 发行版的软件包管理器安装。正式构建使用 `hugo --gc --minify`，输出到 `public/`。也可使用清单定义的 `npm run serve` 与 `npm run build`。
 
-在 `hugo.toml` 文件中，你可以修改以下配置：
+## 内容和配置
 
-| 配置项 | 说明 | 默认值 |
-|--------|------|--------|
-| `title` | 网站标题 | "驼铃电商导航" |
-| `params.search.enable` | 是否启用搜索功能 | `true` |
-| `params.darkmode.enable` | 是否默认使用暗色模式 | `false` |
-| `params.pinyin.enable` | 是否启用拼音搜索功能 | `true` |
-| `params.edit.enable` | 是否显示在线编辑按钮 | `false` |
-| `params.github.enable` | 是否显示GitHub按钮 | `true` |
+- 在 [data/webstack.yml](data/webstack.yml) 中编辑导航分类、名称和链接。
+- 在 [hugo.toml](hugo.toml) 中修改站点标题、基础 URL 和显示选项。当前仓库配置值如下：
 
+| 配置项 | 用途 | 当前值 |
+| --- | --- | --- |
+| `title` | 网站标题 | 驼铃电商导航 |
+| `params.search.enable` | 搜索开关 | `false` |
+| `params.darkmode.enable` | 暗色模式配置 | `false` |
+| `params.pinyin.enable` | 拼音匹配 | `true` |
+| `params.edit.enable` | 在线编辑按钮 | `false` |
+| `params.github.enable` | GitHub 按钮 | `false` |
 
-## 📄 许可证
+相关实现见 `static/js/local-search.js`、`static/js/nav.js` 及 `layouts/`。修改配置后请本地预览实际功能。
 
-本项目基于 [MIT](LICENSE) 许可证开源。
+## 项目结构
 
----
+| 路径 | 作用 |
+| --- | --- |
+| `archetypes/default.md` | Hugo 内容模板 |
+| `content/` | 关于及辅助内容页 |
+| `data/webstack.yml` | 分类导航数据 |
+| `layouts/index.html` | 首页模板 |
+| `layouts/_default/`、`layouts/nav/` | 内容页和导航模板 |
+| `layouts/search.html`、`layouts/404.html` | 搜索与错误页 |
+| `static/css/`、`static/js/` | Bootstrap、Font Awesome、搜索、拼音、导航和其他资源 |
+| `static/webfonts/`、`static/images/` | 字体和图片 |
+| `static/_headers`、`static/_redirects` | 静态托管 HTTP 头和重定向配置 |
 
-<div align="center">
-  <sub>如果这个项目对你有帮助，请给它一个 ⭐️</sub>
-</div>
+## Cloudflare Pages（原有部署方案）
+
+登录 [Cloudflare](https://dash.cloudflare.com/) 后可在 Pages 中连接 Git 仓库，并核查部署目标。原文档给出的构建参数为：
+
+| 配置 | 值 |
+| --- | --- |
+| 构建命令 | `hugo --gc --minify` |
+| 输出目录 | `public` |
+| `HUGO_VERSION` | `0.128.0` |
+
+实际托管/域名配置须由维护者确认；本次仅更新文档，不启动部署。
+
+## 署名与许可证
+
+`package.json` 将原项目来源标为 [TLS-802/TLS-Nav](https://github.com/TLS-802/TLS-Nav)，作者字段为 TLS。原有资源和署名予以保留。
+
+**许可证信息待统一：** 当前 [LICENSE](LICENSE) 文件为 Apache License 2.0 文本，而 `package.json` 和旧 README 标注 MIT。请核实维护者的最终意图后再依据许可证进行分发或复用；本次不修改许可证文件或包清单。
