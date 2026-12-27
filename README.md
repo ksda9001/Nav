@@ -69,8 +69,32 @@ hugo server -D
 
 实际托管/域名配置须由维护者确认；本次仅更新文档，不启动部署。
 
+## 添加第一张导航卡片
+
+在自己的副本中打开 [data/webstack.yml](data/webstack.yml)，保留原 YAML 数据，追加一个新分类：
+
+```yaml
+- taxonomy: 学习资源
+  icon: fas fa-book
+  links:
+  - title: 示例网站
+    logo: /images/TLS-logo.png
+    url: https://example.com/
+    description: 一条用于本地预览的链接
+```
+
+若希望启用本地搜索，在 [hugo.toml](hugo.toml) 核对原 `[params.search]` 下的 `enable` 选项（当前为 false），不要创建重复节。可以直接使用 Hugo 或安装清单中的 npm 依赖后运行：
+
+```bash
+npm install
+npm run serve
+```
+
+打开本地 1313 端口，预期新增分类及卡片出现在页面。修改后运行 `npm run build`（或直接 Hugo 构建）生成 `public/`。若分类丢失，检查 YAML 缩进和 taxonomy/links 字段；若图标或样式路径错误，核对 baseURL 与静态资源相对位置。
+
 ## 署名与许可证
 
 `package.json` 将原项目来源标为 [TLS-802/TLS-Nav](https://github.com/TLS-802/TLS-Nav)，作者字段为 TLS。原有资源和署名予以保留。
 
 **许可证信息待统一：** 当前 [LICENSE](LICENSE) 文件为 Apache License 2.0 文本，而 `package.json` 和旧 README 标注 MIT。请核实维护者的最终意图后再依据许可证进行分发或复用；本次不修改许可证文件或包清单。
+

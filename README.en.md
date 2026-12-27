@@ -68,8 +68,32 @@ The original docs describe connecting the Git repository in [Cloudflare Pages](h
 
 Verify hosting and domain targets independently. This documentation update does not deploy the site.
 
+## Add your first directory card
+
+Open [data/webstack.yml](data/webstack.yml) in your working copy, retain existing YAML records, and append a category:
+
+```yaml
+- taxonomy: Study resources
+  icon: fas fa-book
+  links:
+  - title: Example website
+    logo: /images/TLS-logo.png
+    url: https://example.com/
+    description: A local preview link
+```
+
+If you want local search, review the existing `enable` setting under `[params.search]` in [hugo.toml](hugo.toml), currently false. Do not duplicate the section. Use Hugo directly, or install the package manifest's npm dependencies and run:
+
+```bash
+npm install
+npm run serve
+```
+
+Open the local port 1313; expect the new category and card. Run `npm run build` (or the direct Hugo build) to generate `public/`. If a category is absent, check YAML indentation and the taxonomy/links fields. If images or styles are missing, compare the base URL with static asset paths.
+
 ## Credits and license
 
 The package manifest identifies [TLS-802/TLS-Nav](https://github.com/TLS-802/TLS-Nav) as the source project and TLS as author. Original assets and attribution are retained.
 
 **License metadata needs reconciliation:** the current [LICENSE](LICENSE) file contains Apache License 2.0, while the package manifest and previous README say MIT. Confirm the maintainer's intended terms before relying on the license for redistribution or reuse. Neither the license file nor the manifest was changed.
+
